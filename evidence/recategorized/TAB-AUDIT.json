@@ -1,0 +1,1516 @@
+{
+  "date": "2026-12-06",
+  "tabs": [
+    {
+      "route": "patients",
+      "title": "Patients",
+      "list": {
+        "rows": 10,
+        "error": false,
+        "empty": false
+      },
+      "modal": {
+        "idFields": [
+          "Record ID"
+        ],
+        "utcFields": [
+          "date Of Birth",
+          "created At",
+          "updated At"
+        ],
+        "userFacingNameFields": [],
+        "actions": [
+          "Edit details",
+          "Deactivate",
+          "Patient history"
+        ]
+      },
+      "create": true,
+      "fields": [
+        {
+          "name": "firstName",
+          "type": "text",
+          "required": true,
+          "blankValid": false
+        },
+        {
+          "name": "lastName",
+          "type": "text",
+          "required": true,
+          "blankValid": false
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "required": false,
+          "blankValid": true,
+          "invalidFormatAccepted": false
+        },
+        {
+          "name": "phone",
+          "type": "tel",
+          "required": true,
+          "blankValid": false,
+          "invalidFormatAccepted": true
+        },
+        {
+          "name": "dateOfBirth",
+          "type": "date",
+          "required": true,
+          "blankValid": false,
+          "min": null,
+          "max": null,
+          "previousDay": "2026-12-05",
+          "previousDayValid": true,
+          "nextDay": "2026-12-07",
+          "nextDayValid": true
+        },
+        {
+          "name": "gender",
+          "type": "select-one",
+          "required": true,
+          "blankValid": false
+        },
+        {
+          "name": "bloodGroup",
+          "type": "select-one",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "userId",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "allergies",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "chronicConditions",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "street",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "zipCode",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "relation",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "phone",
+          "type": "tel",
+          "required": false,
+          "blankValid": true,
+          "invalidFormatAccepted": true
+        },
+        {
+          "name": "provider",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "policyNumber",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "validTill",
+          "type": "date",
+          "required": false,
+          "blankValid": true,
+          "min": null,
+          "max": null,
+          "previousDay": "2026-12-05",
+          "previousDayValid": true,
+          "nextDay": "2026-12-07",
+          "nextDayValid": true
+        }
+      ],
+      "requests": [
+        [
+          "/api/appointments",
+          200,
+          [
+            "limit",
+            "status"
+          ]
+        ],
+        [
+          "/api/billing",
+          200,
+          [
+            "limit",
+            "status"
+          ]
+        ],
+        [
+          "/api/doctors",
+          200,
+          [
+            "limit"
+          ]
+        ],
+        [
+          "/api/patients",
+          200,
+          [
+            "limit"
+          ]
+        ],
+        [
+          "/api/patients",
+          200,
+          [
+            "page",
+            "limit"
+          ]
+        ],
+        [
+          "/api/patients/[redacted]",
+          200,
+          []
+        ]
+      ]
+    },
+    {
+      "route": "doctors",
+      "title": "Care team",
+      "list": {
+        "rows": 10,
+        "error": false,
+        "empty": false
+      },
+      "duplicateScan": {
+        "scanSize": 10,
+        "key": [
+          "licenseNumber"
+        ],
+        "groupCount": 0,
+        "groupSizes": [],
+        "identicalDisplayedPriceCount": null
+      },
+      "modal": {
+        "idFields": [
+          "Record ID"
+        ],
+        "utcFields": [
+          "created At",
+          "updated At"
+        ],
+        "userFacingNameFields": [],
+        "actions": [
+          "Edit details",
+          "Deactivate",
+          "Update availability"
+        ]
+      },
+      "create": true,
+      "fields": [
+        {
+          "name": "firstName",
+          "type": "text",
+          "required": true,
+          "blankValid": false
+        },
+        {
+          "name": "lastName",
+          "type": "text",
+          "required": true,
+          "blankValid": false
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "blankValid": false,
+          "invalidFormatAccepted": false
+        },
+        {
+          "name": "phone",
+          "type": "tel",
+          "required": true,
+          "blankValid": false,
+          "invalidFormatAccepted": true
+        },
+        {
+          "name": "staffType",
+          "type": "select-one",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "department",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "specialization",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "licenseNumber",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "consultationFee",
+          "type": "number",
+          "required": false,
+          "blankValid": true,
+          "min": "0",
+          "max": null,
+          "step": "any",
+          "negativeValid": false,
+          "zeroValid": true,
+          "fractionValid": true
+        },
+        {
+          "name": "experienceYears",
+          "type": "number",
+          "required": false,
+          "blankValid": true,
+          "min": "0",
+          "max": null,
+          "step": "any",
+          "negativeValid": false,
+          "zeroValid": true,
+          "fractionValid": true
+        },
+        {
+          "name": "userId",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "qualifications",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        }
+      ],
+      "requests": [
+        [
+          "/api/doctors",
+          200,
+          [
+            "page",
+            "limit"
+          ]
+        ],
+        [
+          "/api/doctors/[redacted]",
+          200,
+          []
+        ]
+      ]
+    },
+    {
+      "route": "appointments",
+      "title": "Appointments",
+      "list": {
+        "rows": 10,
+        "error": false,
+        "empty": false
+      },
+      "modal": {
+        "idFields": [
+          "Record ID",
+          "patient Id",
+          "doctor Id",
+          "booked By"
+        ],
+        "utcFields": [
+          "date",
+          "created At",
+          "updated At"
+        ],
+        "userFacingNameFields": [
+          "patient Name",
+          "doctor Name"
+        ],
+        "actions": [
+          "Reschedule",
+          "Cancel visit",
+          "Update status"
+        ]
+      },
+      "create": true,
+      "fields": [
+        {
+          "name": "date",
+          "type": "date",
+          "required": true,
+          "blankValid": false,
+          "min": null,
+          "max": null,
+          "previousDay": "2026-12-05",
+          "previousDayValid": true,
+          "nextDay": "2026-12-07",
+          "nextDayValid": true
+        },
+        {
+          "name": "startTime",
+          "type": "time",
+          "required": true,
+          "blankValid": false
+        },
+        {
+          "name": "endTime",
+          "type": "time",
+          "required": true,
+          "blankValid": false
+        },
+        {
+          "name": "reason",
+          "type": "textarea",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "visitTimeOrder",
+          "valid": true
+        }
+      ],
+      "requests": [
+        [
+          "/api/appointments",
+          200,
+          [
+            "page",
+            "limit"
+          ]
+        ],
+        [
+          "/api/doctors",
+          200,
+          [
+            "limit"
+          ]
+        ],
+        [
+          "/api/patients",
+          200,
+          [
+            "limit"
+          ]
+        ],
+        [
+          "/api/appointments/[redacted]",
+          200,
+          []
+        ]
+      ]
+    },
+    {
+      "route": "emr",
+      "title": "Medical records",
+      "list": {
+        "rows": 10,
+        "error": false,
+        "empty": false
+      },
+      "modal": {
+        "idFields": [
+          "Record ID",
+          "patient Id",
+          "doctor Id"
+        ],
+        "utcFields": [
+          "visit Date",
+          "created At",
+          "updated At",
+          "follow Up Date"
+        ],
+        "userFacingNameFields": [
+          "patient Name",
+          "doctor Name"
+        ],
+        "actions": [
+          "Edit details",
+          "Add prescription",
+          "Add lab order"
+        ]
+      },
+      "create": true,
+      "fields": [
+        {
+          "name": "appointmentId",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "visitDate",
+          "type": "date",
+          "required": false,
+          "blankValid": true,
+          "min": null,
+          "max": null,
+          "previousDay": "2026-12-05",
+          "previousDayValid": true,
+          "nextDay": "2026-12-07",
+          "nextDayValid": true
+        },
+        {
+          "name": "symptoms",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "diagnosis",
+          "type": "textarea",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "notes",
+          "type": "textarea",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "followUpDate",
+          "type": "date",
+          "required": false,
+          "blankValid": true,
+          "min": null,
+          "max": null,
+          "previousDay": "2026-12-05",
+          "previousDayValid": true,
+          "nextDay": "2026-12-07",
+          "nextDayValid": true
+        },
+        {
+          "name": "bloodPressure",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "temperature",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "pulse",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "weight",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "height",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "visitFollowUpOrder",
+          "valid": true
+        }
+      ],
+      "requests": [
+        [
+          "/api/emr",
+          200,
+          [
+            "page",
+            "limit"
+          ]
+        ],
+        [
+          "/api/emr/[redacted]",
+          200,
+          []
+        ]
+      ]
+    },
+    {
+      "route": "lab",
+      "title": "Lab orders",
+      "list": {
+        "rows": 10,
+        "error": false,
+        "empty": false
+      },
+      "modal": {
+        "idFields": [
+          "Record ID",
+          "patient Id",
+          "doctor Id",
+          "test Id"
+        ],
+        "utcFields": [
+          "created At",
+          "updated At"
+        ],
+        "userFacingNameFields": [
+          "patient Name",
+          "doctor Name"
+        ],
+        "actions": [
+          "Collect sample",
+          "Enter result",
+          "Cancel order"
+        ]
+      },
+      "create": true,
+      "fields": [
+        {
+          "name": "recordId",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "testName",
+          "type": "text",
+          "required": true,
+          "blankValid": false
+        }
+      ],
+      "requests": [
+        [
+          "/api/lab/orders",
+          200,
+          [
+            "page",
+            "limit"
+          ]
+        ]
+      ]
+    },
+    {
+      "route": "tests",
+      "title": "Test catalog",
+      "list": {
+        "rows": 33,
+        "error": false,
+        "empty": false
+      },
+      "duplicateScan": {
+        "scanSize": 33,
+        "key": [
+          "code"
+        ],
+        "groupCount": 3,
+        "groupSizes": [
+          3,
+          2,
+          2
+        ],
+        "identicalDisplayedPriceCount": null
+      },
+      "modal": {
+        "idFields": [
+          "Record ID"
+        ],
+        "utcFields": [
+          "created At",
+          "updated At"
+        ],
+        "userFacingNameFields": [],
+        "actions": [
+          "Edit details"
+        ]
+      },
+      "create": true,
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "blankValid": false
+        },
+        {
+          "name": "code",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "sampleType",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "required": false,
+          "blankValid": true,
+          "min": "0",
+          "max": null,
+          "step": "any",
+          "negativeValid": false,
+          "zeroValid": true,
+          "fractionValid": true
+        },
+        {
+          "name": "isActive",
+          "type": "select-one",
+          "required": false,
+          "blankValid": true
+        }
+      ],
+      "requests": [
+        [
+          "/api/lab/tests",
+          200,
+          []
+        ]
+      ]
+    },
+    {
+      "route": "pharmacy",
+      "title": "Pharmacy",
+      "list": {
+        "rows": 95,
+        "error": false,
+        "empty": false
+      },
+      "duplicateScan": {
+        "scanSize": 95,
+        "key": [
+          "name",
+          "brand"
+        ],
+        "groupCount": 2,
+        "groupSizes": [
+          5,
+          2
+        ],
+        "identicalDisplayedPriceCount": 1
+      },
+      "modal": {
+        "idFields": [
+          "Record ID"
+        ],
+        "utcFields": [
+          "created At",
+          "expiry Date",
+          "updated At"
+        ],
+        "userFacingNameFields": [],
+        "actions": [
+          "Edit details",
+          "Add stock"
+        ]
+      },
+      "create": true,
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "blankValid": false
+        },
+        {
+          "name": "brand",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "stock",
+          "type": "number",
+          "required": false,
+          "blankValid": true,
+          "min": "0",
+          "max": null,
+          "step": "any",
+          "negativeValid": false,
+          "zeroValid": true,
+          "fractionValid": true
+        },
+        {
+          "name": "reorderLevel",
+          "type": "number",
+          "required": false,
+          "blankValid": true,
+          "min": "0",
+          "max": null,
+          "step": "any",
+          "negativeValid": false,
+          "zeroValid": true,
+          "fractionValid": true
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "required": false,
+          "blankValid": true,
+          "min": "0",
+          "max": null,
+          "step": "any",
+          "negativeValid": false,
+          "zeroValid": true,
+          "fractionValid": true
+        },
+        {
+          "name": "expiryDate",
+          "type": "date",
+          "required": false,
+          "blankValid": true,
+          "min": null,
+          "max": null,
+          "previousDay": "2026-12-05",
+          "previousDayValid": true,
+          "nextDay": "2026-12-07",
+          "nextDayValid": true
+        },
+        {
+          "name": "isActive",
+          "type": "select-one",
+          "required": false,
+          "blankValid": true
+        }
+      ],
+      "requests": [
+        [
+          "/api/pharmacy/drugs",
+          200,
+          []
+        ],
+        [
+          "/api/pharmacy/drugs/[redacted]",
+          200,
+          []
+        ]
+      ]
+    },
+    {
+      "route": "dispenses",
+      "title": "Dispensing",
+      "list": {
+        "rows": 10,
+        "error": false,
+        "empty": false
+      },
+      "modal": {
+        "idFields": [
+          "Record ID",
+          "patient Id",
+          "drug Id",
+          "dispensed By"
+        ],
+        "utcFields": [
+          "created At",
+          "updated At"
+        ],
+        "userFacingNameFields": [
+          "patient Name"
+        ],
+        "actions": []
+      },
+      "create": true,
+      "fields": [
+        {
+          "name": "recordId",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "quantity",
+          "type": "number",
+          "required": true,
+          "blankValid": false,
+          "min": "1",
+          "max": null,
+          "step": "1",
+          "negativeValid": false,
+          "zeroValid": false,
+          "fractionValid": false
+        }
+      ],
+      "requests": [
+        [
+          "/api/pharmacy/dispense",
+          200,
+          [
+            "page",
+            "limit"
+          ]
+        ]
+      ]
+    },
+    {
+      "route": "billing",
+      "title": "Billing",
+      "list": {
+        "rows": 10,
+        "error": false,
+        "empty": false
+      },
+      "modal": {
+        "idFields": [
+          "Record ID",
+          "patient Id",
+          "created By"
+        ],
+        "utcFields": [
+          "paid At",
+          "created At",
+          "updated At"
+        ],
+        "userFacingNameFields": [
+          "patient Name"
+        ],
+        "actions": [
+          "Record payment",
+          "Cancel invoice"
+        ]
+      },
+      "create": true,
+      "fields": [
+        {
+          "name": "recordId",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "required": true,
+          "blankValid": false
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "quantity",
+          "type": "number",
+          "required": true,
+          "blankValid": false,
+          "min": "1",
+          "max": null,
+          "step": "any",
+          "negativeValid": false,
+          "zeroValid": false,
+          "fractionValid": true
+        },
+        {
+          "name": "unitPrice",
+          "type": "number",
+          "required": true,
+          "blankValid": false,
+          "min": "0",
+          "max": null,
+          "step": "any",
+          "negativeValid": false,
+          "zeroValid": true,
+          "fractionValid": true
+        },
+        {
+          "name": "tax",
+          "type": "number",
+          "required": false,
+          "blankValid": true,
+          "min": "0",
+          "max": null,
+          "step": "any",
+          "negativeValid": false,
+          "zeroValid": true,
+          "fractionValid": true
+        },
+        {
+          "name": "discount",
+          "type": "number",
+          "required": false,
+          "blankValid": true,
+          "min": "0",
+          "max": null,
+          "step": "any",
+          "negativeValid": false,
+          "zeroValid": true,
+          "fractionValid": true
+        }
+      ],
+      "requests": [
+        [
+          "/api/billing",
+          200,
+          [
+            "page",
+            "limit"
+          ]
+        ],
+        [
+          "/api/billing/[redacted]",
+          200,
+          []
+        ]
+      ]
+    },
+    {
+      "route": "notifications",
+      "title": "Notifications",
+      "list": {
+        "rows": 10,
+        "error": false,
+        "empty": false
+      },
+      "modal": {
+        "idFields": [
+          "Record ID"
+        ],
+        "utcFields": [
+          "created At",
+          "updated At",
+          "sent At"
+        ],
+        "userFacingNameFields": [],
+        "actions": [
+          "Mark as read",
+          "Retry delivery"
+        ]
+      },
+      "create": true,
+      "fields": [
+        {
+          "name": "recipientId",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "recipient",
+          "type": "text",
+          "required": true,
+          "blankValid": false,
+          "invalidFormatAccepted": true
+        },
+        {
+          "name": "channel",
+          "type": "select-one",
+          "required": true,
+          "blankValid": false
+        },
+        {
+          "name": "type",
+          "type": "select-one",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "subject",
+          "type": "text",
+          "required": false,
+          "blankValid": true
+        },
+        {
+          "name": "message",
+          "type": "textarea",
+          "required": true,
+          "blankValid": false
+        }
+      ],
+      "requests": [
+        [
+          "/api/notifications",
+          200,
+          [
+            "page",
+            "limit"
+          ]
+        ],
+        [
+          "/api/notifications/[redacted]",
+          200,
+          []
+        ]
+      ]
+    },
+    {
+      "route": "services",
+      "title": "Service status",
+      "table": true,
+      "create": false,
+      "requests": [
+        [
+          "/api/services",
+          200,
+          []
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "tab": "appointments",
+      "filter": "completed",
+      "matchedRow": true,
+      "actualStatus": "completed",
+      "actions": [
+        "Reschedule",
+        "Cancel visit",
+        "Update status"
+      ]
+    },
+    {
+      "tab": "appointments",
+      "filter": "cancelled",
+      "matchedRow": true,
+      "actualStatus": "cancelled",
+      "actions": [
+        "Reschedule",
+        "Cancel visit",
+        "Update status"
+      ]
+    },
+    {
+      "tab": "lab",
+      "filter": "ordered",
+      "matchedRow": true,
+      "actualStatus": "ordered",
+      "actions": [
+        "Collect sample",
+        "Enter result",
+        "Cancel order"
+      ]
+    },
+    {
+      "tab": "lab",
+      "filter": "completed",
+      "matchedRow": true,
+      "actualStatus": "completed",
+      "actions": [
+        "Collect sample",
+        "Enter result",
+        "Cancel order"
+      ]
+    },
+    {
+      "tab": "lab",
+      "filter": "cancelled",
+      "matchedRow": true,
+      "actualStatus": "cancelled",
+      "actions": [
+        "Collect sample",
+        "Enter result",
+        "Cancel order"
+      ]
+    },
+    {
+      "tab": "billing",
+      "filter": "cancelled",
+      "matchedRow": true,
+      "actualStatus": "cancelled",
+      "actions": [
+        "Record payment",
+        "Cancel invoice"
+      ]
+    },
+    {
+      "tab": "billing",
+      "filter": "paid",
+      "matchedRow": true,
+      "actualStatus": "paid",
+      "actions": [
+        "Record payment",
+        "Cancel invoice"
+      ]
+    },
+    {
+      "tab": "notifications",
+      "filter": "sent",
+      "matchedRow": true,
+      "actualStatus": "sent",
+      "actions": [
+        "Mark as read",
+        "Retry delivery"
+      ]
+    },
+    {
+      "tab": "notifications",
+      "filter": "failed",
+      "matchedRow": false,
+      "actualStatus": null,
+      "actions": []
+    }
+  ],
+  "screens": [
+    "evidence/recategorized/validation-past-date.png",
+    "evidence/recategorized/display-modal.png",
+    "evidence/recategorized/validation-medication-fields.png"
+  ],
+  "blockedWrites": 0,
+  "network": [
+    [
+      "/api/workspace",
+      200,
+      []
+    ],
+    [
+      "/api/appointments",
+      200,
+      [
+        "limit",
+        "status"
+      ]
+    ],
+    [
+      "/api/billing",
+      200,
+      [
+        "limit",
+        "status"
+      ]
+    ],
+    [
+      "/api/doctors",
+      200,
+      [
+        "limit"
+      ]
+    ],
+    [
+      "/api/patients",
+      200,
+      [
+        "limit"
+      ]
+    ],
+    [
+      "/api/patients",
+      200,
+      [
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/patients/[redacted]",
+      200,
+      []
+    ],
+    [
+      "/api/doctors",
+      200,
+      [
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/doctors/[redacted]",
+      200,
+      []
+    ],
+    [
+      "/api/appointments",
+      200,
+      [
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/doctors",
+      200,
+      [
+        "limit"
+      ]
+    ],
+    [
+      "/api/patients",
+      200,
+      [
+        "limit"
+      ]
+    ],
+    [
+      "/api/appointments/[redacted]",
+      200,
+      []
+    ],
+    [
+      "/api/emr",
+      200,
+      [
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/emr/[redacted]",
+      200,
+      []
+    ],
+    [
+      "/api/lab/orders",
+      200,
+      [
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/lab/orders/[redacted]",
+      200,
+      []
+    ],
+    [
+      "/api/lab/tests",
+      200,
+      [
+        "limit"
+      ]
+    ],
+    [
+      "/api/lab/tests",
+      200,
+      []
+    ],
+    [
+      "/api/pharmacy/drugs",
+      200,
+      []
+    ],
+    [
+      "/api/pharmacy/drugs/[redacted]",
+      200,
+      []
+    ],
+    [
+      "/api/pharmacy/dispense",
+      200,
+      [
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/pharmacy/drugs",
+      200,
+      [
+        "limit"
+      ]
+    ],
+    [
+      "/api/billing",
+      200,
+      [
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/billing/[redacted]",
+      200,
+      []
+    ],
+    [
+      "/api/notifications",
+      200,
+      [
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/notifications/[redacted]",
+      200,
+      []
+    ],
+    [
+      "/api/services",
+      200,
+      []
+    ],
+    [
+      "/api/appointments",
+      200,
+      [
+        "status",
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/appointments/[redacted]",
+      200,
+      []
+    ],
+    [
+      "/api/appointments",
+      200,
+      [
+        "status",
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/appointments/[redacted]",
+      200,
+      []
+    ],
+    [
+      "/api/lab/orders",
+      200,
+      [
+        "status",
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/lab/orders/[redacted]",
+      200,
+      []
+    ],
+    [
+      "/api/lab/orders",
+      200,
+      [
+        "status",
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/lab/orders/[redacted]",
+      200,
+      []
+    ],
+    [
+      "/api/lab/orders",
+      200,
+      [
+        "status",
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/lab/orders/[redacted]",
+      200,
+      []
+    ],
+    [
+      "/api/billing",
+      200,
+      [
+        "status",
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/billing/[redacted]",
+      200,
+      []
+    ],
+    [
+      "/api/billing",
+      200,
+      [
+        "status",
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/billing/[redacted]",
+      200,
+      []
+    ],
+    [
+      "/api/notifications",
+      200,
+      [
+        "status",
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/notifications/[redacted]",
+      200,
+      []
+    ],
+    [
+      "/api/notifications",
+      200,
+      [
+        "status",
+        "page",
+        "limit"
+      ]
+    ]
+  ],
+  "uncaughtExceptions": 0
+}

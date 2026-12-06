@@ -1,0 +1,177 @@
+{
+  "bug": "BUG-002",
+  "observedAt": "2026-12-06T16:23:26.045Z",
+  "data": {
+    "today": {
+      "dateFilter": "2026-12-06",
+      "ranges": [
+        "06:00–09:34",
+        "09:09–10:00",
+        "09:49–11:49",
+        "15:00–14:00",
+        "15:00–14:00"
+      ]
+    },
+    "read": [
+      {
+        "date": "2026-12-06T00:00:00.000Z",
+        "startTime": "06:00",
+        "endTime": "09:34",
+        "status": "scheduled",
+        "hasEndDate": false
+      },
+      {
+        "date": "2026-12-06T00:00:00.000Z",
+        "startTime": "09:09",
+        "endTime": "10:00",
+        "status": "scheduled",
+        "hasEndDate": false
+      },
+      {
+        "date": "2026-12-06T00:00:00.000Z",
+        "startTime": "09:49",
+        "endTime": "11:49",
+        "status": "scheduled",
+        "hasEndDate": false
+      },
+      {
+        "date": "2026-12-06T00:00:00.000Z",
+        "startTime": "15:00",
+        "endTime": "14:00",
+        "status": "scheduled",
+        "hasEndDate": false
+      },
+      {
+        "date": "2026-12-06T00:00:00.000Z",
+        "startTime": "15:00",
+        "endTime": "14:00",
+        "status": "scheduled",
+        "hasEndDate": false
+      },
+      {
+        "date": "2026-12-06T00:00:00.000Z",
+        "startTime": "16:00",
+        "endTime": "17:00",
+        "status": "scheduled",
+        "hasEndDate": false
+      },
+      {
+        "date": "2026-12-06T00:00:00.000Z",
+        "startTime": "18:00",
+        "endTime": "09:00",
+        "status": "scheduled",
+        "hasEndDate": false
+      },
+      {
+        "date": "2026-12-06T00:00:00.000Z",
+        "startTime": "18:00",
+        "endTime": "20:00",
+        "status": "scheduled",
+        "hasEndDate": false
+      },
+      {
+        "date": "2026-12-06T00:00:00.000Z",
+        "startTime": "18:10",
+        "endTime": "18:35",
+        "status": "scheduled",
+        "hasEndDate": false
+      },
+      {
+        "date": "2026-12-06T00:00:00.000Z",
+        "startTime": "18:46",
+        "endTime": "13:46",
+        "status": "scheduled",
+        "hasEndDate": false
+      }
+    ]
+  },
+  "requests": [
+    [
+      "/api/appointments",
+      200,
+      [
+        "limit",
+        "status"
+      ]
+    ],
+    [
+      "/api/doctors",
+      200,
+      [
+        "limit"
+      ]
+    ],
+    [
+      "/api/billing",
+      200,
+      [
+        "limit",
+        "status"
+      ]
+    ],
+    [
+      "/api/patients",
+      200,
+      [
+        "limit"
+      ]
+    ],
+    [
+      "/api/billing",
+      200,
+      [
+        "status",
+        "limit"
+      ]
+    ],
+    [
+      "/api/billing",
+      200,
+      [
+        "status",
+        "limit"
+      ]
+    ],
+    [
+      "/api/lab/orders",
+      200,
+      [
+        "status",
+        "limit"
+      ]
+    ],
+    [
+      "/api/lab/orders",
+      200,
+      [
+        "status",
+        "limit"
+      ]
+    ],
+    [
+      "/api/appointments",
+      200,
+      [
+        "date",
+        "status",
+        "limit"
+      ]
+    ],
+    [
+      "/api/appointments",
+      200,
+      [
+        "date",
+        "status",
+        "page",
+        "limit"
+      ]
+    ]
+  ],
+  "uncaughtExceptions": 0,
+  "blockedWrites": 0,
+  "screenshots": [
+    "evidence/BUG-002/BUG-002-SS-01.png",
+    "evidence/BUG-002/BUG-002-SS-02.png"
+  ]
+}

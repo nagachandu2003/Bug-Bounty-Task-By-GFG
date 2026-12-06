@@ -1,0 +1,98 @@
+{
+  "bug": "BUG-004",
+  "observedAt": "2026-12-06T16:23:36.033Z",
+  "data": {
+    "fallbackCount": 1,
+    "candidates": [
+      {
+        "hasPatientId": true,
+        "hasPatientName": true
+      },
+      {
+        "hasPatientId": true,
+        "hasPatientName": true
+      },
+      {
+        "hasPatientId": true,
+        "hasPatientName": true
+      },
+      {
+        "hasPatientId": true,
+        "hasPatientName": true
+      },
+      {
+        "hasPatientId": true,
+        "hasPatientName": true
+      },
+      {
+        "hasPatientId": true,
+        "hasPatientName": true
+      },
+      {
+        "hasPatientId": true,
+        "hasPatientName": true
+      },
+      {
+        "hasPatientId": true,
+        "hasPatientName": true
+      },
+      {
+        "hasPatientId": true,
+        "hasPatientName": false
+      },
+      {
+        "hasPatientId": true,
+        "hasPatientName": true
+      }
+    ],
+    "labels": [
+      {
+        "label": "Record ID",
+        "identifierOnly": true
+      },
+      {
+        "label": "patient Id",
+        "identifierOnly": true
+      },
+      {
+        "label": "doctor Id",
+        "identifierOnly": true
+      }
+    ]
+  },
+  "requests": [
+    [
+      "/api/emr",
+      200,
+      [
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/doctors",
+      200,
+      [
+        "limit"
+      ]
+    ],
+    [
+      "/api/patients",
+      200,
+      [
+        "limit"
+      ]
+    ],
+    [
+      "/api/emr/[redacted]",
+      200,
+      []
+    ]
+  ],
+  "uncaughtExceptions": 0,
+  "blockedWrites": 0,
+  "screenshots": [
+    "evidence/BUG-004/BUG-004-SS-01.png",
+    "evidence/BUG-004/BUG-004-SS-02.png"
+  ]
+}

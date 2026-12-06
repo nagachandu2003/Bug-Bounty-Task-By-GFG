@@ -1,0 +1,2 @@
+6 December 2026 — User reported a negative invoice and specified quantity × unit price per line with the discount applied to the subtotal.
+Read-only client review: the deployed Billing list maps both Total and Balance to the balance field. The invoice form accepts quantity, unit price, tax and discount. The prior dashboard log establishes a negative displayed balance only. Saved invoice total, calculation sequence, and originating inputs remain unverified.

@@ -1,0 +1,8 @@
+Date: 6 December 2026
+Environment: HMS Medico Student lab, Chrome 158.0.8127.108, macOS 26.6.2
+Page: https://hms-medico-77w5.vercel.app/#overview
+Method: Loaded Overview in a fresh headless Chrome profile and extracted displayed date text from the rendered section. Patient information was omitted.
+Section: Upcoming appointments
+Displayed dates in Phase 2: 1 Jan 1999, 1 Jan 2000, 2 Jan 2000, 3 Jan 2000, 1 Jan 2001.
+Observed API status: HTTP 200 for the appointments resource during the navigation pass.
+Expected: Visits listed as upcoming should be on or after the current date.

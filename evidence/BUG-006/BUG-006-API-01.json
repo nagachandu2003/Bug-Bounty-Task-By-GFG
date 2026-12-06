@@ -1,0 +1,42 @@
+{
+  "bug": "BUG-006",
+  "observedAt": "2026-12-06T16:23:23.637Z",
+  "data": {
+    "row": {
+      "status": "cancelled",
+      "total": null,
+      "balance": -2
+    },
+    "alreadyCancelledRowExposedCancel": true,
+    "negativeRecordFound": true,
+    "writeSubmitted": false
+  },
+  "requests": [
+    [
+      "/api/billing/[redacted]",
+      200,
+      []
+    ],
+    [
+      "/api/billing",
+      200,
+      [
+        "status",
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/billing/[redacted]",
+      200,
+      []
+    ]
+  ],
+  "uncaughtExceptions": 0,
+  "blockedWrites": 0,
+  "screenshots": [
+    "evidence/BUG-006/BUG-006-SS-01.png",
+    "evidence/BUG-006/BUG-006-SS-02.png",
+    "evidence/BUG-006/BUG-006-SS-03.png"
+  ]
+}

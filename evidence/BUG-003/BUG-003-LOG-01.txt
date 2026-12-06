@@ -1,0 +1,7 @@
+Date: 6 December 2026
+Environment: HMS Medico Student lab, Chrome 158.0.8127.108, macOS 26.6.2
+Page: https://hms-medico-77w5.vercel.app/#overview
+Method: Extracted negative currency amounts from the rendered Outstanding invoices section. Patient and invoice identifiers were omitted.
+Displayed amounts: -₹12.00, -₹40.00, -₹5.00.
+Observed API status: HTTP 200 for the billing resource during the navigation pass.
+Open question: Should credits or overpayments be excluded from the outstanding queue or labeled explicitly?

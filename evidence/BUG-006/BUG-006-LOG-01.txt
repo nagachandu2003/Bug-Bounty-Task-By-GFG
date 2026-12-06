@@ -1,0 +1,5 @@
+6 December 2026 — Read-only review of deployed app.js.
+The Billing row-actions builder adds Cancel invoice for admin and receptionist without checking the invoice status in that branch. This is evidence about the client rule, not acceptance of a second cancellation by the server. No cancellation request was submitted.
+A designated disposable invoice is needed for an authorized test. Verify the initial status and amount, cancel once, reload and check the status and available actions, then check one retry if permitted. Determine whether it is rejected or produces no further state or financial changes.
+
+User follow-up: The same invoice can be cancelled more than once. This updates the recorded behavior to user-observed. The investigator has not independently reproduced the cancellation or verified additional financial or audit effects.

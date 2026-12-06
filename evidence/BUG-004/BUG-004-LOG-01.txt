@@ -1,0 +1,2 @@
+6 December 2026 — User reported raw patient and record identifiers in place of readable labels.
+Read-only corroboration: the saved Overview DOM contained a patient link labeled only with a shortened patient ID. The deployed app.js person renderer uses a shortened ID when the name is absent. Record-ID display in the user-reported screens is pending screen-specific confirmation. The deployed form also uses free-text Medical record ID controls in some workflows; those controls do not establish which screens the user saw.

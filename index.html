@@ -1,0 +1,226 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HMS Medico · QA Review</title><script>
+(() => {
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  let saved;
+  try { saved = localStorage.getItem('medico-report-theme'); } catch {}
+  document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : system.matches ? 'dark' : 'light';
+})();
+</script><style>
+:root{color-scheme:light;--text:#19323d;--page:#f3f7f8;--link:#08685a;--focus:#187c73;--surface:#fff;--control-border:#729798;--border:#d6e1e5;--soft:#f1f8f7;--stamp:#e7f3ef;--stamp-text:#145749;font:16px/1.6 system-ui,sans-serif;color:var(--text);background:var(--page)}
+*{box-sizing:border-box}body{margin:0}a{color:var(--link);text-underline-offset:3px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+header{background:#12333d;color:#fff;padding:42px 0 35px}header a{color:#d0fff3}main,.inner{width:min(1120px,92%);margin:auto}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.07;margin:0 0 18px}h2{line-height:1.15;margin:0 0 18px;font-size:clamp(1.35rem,3vw,2rem)}h3{line-height:1.25}
+nav,.filters{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}nav a,button{display:inline-block;padding:7px 13px;border:1px solid var(--control-border);border-radius:8px;background:var(--surface);color:var(--link);font:inherit;font-weight:650}header nav a{text-decoration:none}
+main{padding-block:26px 48px}.panel,.section{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:clamp(14px,3vw,28px);margin-bottom:20px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:20px 0}.metric{border:1px solid var(--border);border-radius:8px;padding:12px;background:var(--soft)}.metric strong{display:block;font-size:1.35rem}
+summary{cursor:pointer;font-weight:700;padding:10px 5px}details{border-bottom:1px solid var(--border);padding:3px 0 10px}
+video{display:block;width:100%;max-height:64vh;background:#132b36;border-radius:8px;margin:8px 0 14px}
+.stamp{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:5px;font-size:.85rem;font-weight:700;background:var(--stamp);color:var(--stamp-text)}
+table{width:100%;border-collapse:collapse}td,th{padding:10px;text-align:left;vertical-align:top}th{background:var(--stamp)}tbody tr:nth-child(even){background:var(--soft)}.table{overflow-x:auto}
+dl{margin:8px 0}dt{font-weight:700;margin-top:7px}dd{margin:0}input{font:inherit;padding:7px 10px;border:1px solid var(--control-border);border-radius:7px;min-width:240px}
+footer{padding-bottom:24px}small{font-size:.9rem}html{scroll-padding-top:12px}
+:root[data-theme="dark"]{color-scheme:dark;--text:#e0edf0;--page:#0e1b22;--link:#89e0cc;--focus:#8ce8d6;--surface:#162831;--control-border:#779b9f;--border:#35505a;--soft:#1b323b;--stamp:#23453f;--stamp-text:#b4eadb}
+input{background:var(--surface);color:var(--text)}
+button{cursor:pointer}button[hidden]{display:none}
+button:hover{background:var(--soft)}
+.report-heading{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px}
+.report-heading button{margin-bottom:10px}
+.chapter-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:8px;list-style:none;padding:0}
+.chapter-list button{width:100%;height:100%;text-align:left}
+.chapter-list time{font-variant-numeric:tabular-nums;margin-right:.45em}
+</style><body>
+<header><div class="inner"><div class="report-heading"><h1>HMS Medico QA review</h1><button type="button" id="theme-toggle" aria-pressed="false" hidden>Dark mode</button></div>
+<p>Four evidence-led checks of scheduling, records, catalog choices, and billing.</p>
+<nav aria-label="Report navigation"><a href="#watch">Watch full review</a><a href="#findings">Findings</a><a href="#coverage">Tab coverage</a><a href="Detailed_Bug_Report.docx">Download Word report</a></nav></div></header><main>
+<section class="panel" id="watch"><h2>Full narrated review</h2><p>6 December 2026 · Chrome on macOS · Student lab admin view · Read-only navigation, browser form probes, and sanitized Billing response checks</p>
+<video id="full-review-video" controls preload="metadata" playsinline aria-label="Full narrated QA review"><source src="videos/00-full-qa-review.webm" type="video/webm"></video>
+<a href="videos/00-full-qa-review.webm">Download full video</a>
+<details id="video-chapters"><summary>Jump to any of the 14 findings</summary><ol class="chapter-list">
+<li><button type="button" data-video-time="0.00" data-video-bug="004"><time>0:00</time>BUG-004 · Raw identifiers in record details</button></li>
+<li><button type="button" data-video-time="11.97" data-video-bug="007"><time>0:11</time>BUG-007 · UTC timestamps shown as raw strings</button></li>
+<li><button type="button" data-video-time="23.43" data-video-bug="008"><time>0:23</time>BUG-008 · Booking accepts a past visit date</button></li>
+<li><button type="button" data-video-time="33.26" data-video-bug="002"><time>0:33</time>BUG-002 · Reversed appointment times</button></li>
+<li><button type="button" data-video-time="42.84" data-video-bug="009"><time>0:42</time>BUG-009 · Patient and visit date chronology</button></li>
+<li><button type="button" data-video-time="52.79" data-video-bug="010"><time>0:52</time>BUG-010 · Medication labels are hard to distinguish</button></li>
+<li><button type="button" data-video-time="64.20" data-video-bug="011"><time>1:04</time>BUG-011 · Lab test codes repeat</button></li>
+<li><button type="button" data-video-time="74.02" data-video-bug="012"><time>1:14</time>BUG-012 · Malformed contact input passes validation</button></li>
+<li><button type="button" data-video-time="85.22" data-video-bug="006"><time>1:25</time>BUG-006 · Cancelled invoices still offer actions</button></li>
+<li><button type="button" data-video-time="96.17" data-video-bug="013"><time>1:36</time>BUG-013 · Terminal records offer state transitions</button></li>
+<li><button type="button" data-video-time="106.84" data-video-bug="001"><time>1:46</time>BUG-001 · Historical visits fill the upcoming preview</button></li>
+<li><button type="button" data-video-time="116.30" data-video-bug="005"><time>1:56</time>BUG-005 · Invoice line amount omits quantity</button></li>
+<li><button type="button" data-video-time="128.36" data-video-bug="014"><time>2:08</time>BUG-014 · Total and Balance use the same field</button></li>
+<li><button type="button" data-video-time="138.36" data-video-bug="003"><time>2:18</time>BUG-003 · Negative balances and excess discounts</button></li>
+</ol></details>
+<div class="metrics"><div class="metric"><strong>10</strong>Detail dialogs sampled</div><div class="metric"><strong>7 of 20</strong>Subtotal mismatches on rerun</div><div class="metric"><strong>0</strong>Shared data mutations</div></div>
+<p>Start with invoice arithmetic and Total/Balance mapping, then fix appointment date/time validation and terminal-state controls. Address technical modal labels and catalog disambiguation next.</p>
+</section>
+<section class="panel" id="findings"><h2>Browse findings</h2>
+<nav aria-label="Finding categories"><a href="#display">Frontend display</a><a href="#validation">Input validation and uniqueness</a><a href="#workflow">Workflow and state transitions</a><a href="#calculation">Calculations and financial display</a></nav>
+<label for="filter">Search by bug ID, tab, or keyword</label> <input id="filter" type="search"><p id="match" aria-live="polite"></p></section>
+<section class="section" id="display">
+<h2>Frontend display</h2>
+<video controls preload="metadata" playsinline aria-label="Frontend display evidence video"><source src="videos/01-frontend-display.webm" type="video/webm"></video>
+<a href="videos/01-frontend-display.webm">Download category video</a>
+<details class="finding" id="bug-004"><summary>BUG-004 · Raw identifiers in record details</summary>
+<span class="stamp">S3 / P2</span><span class="stamp">Confirmed</span><dl>
+<dt>Affected view</dt><dd>All 10 sampled Record details dialogs</dd>
+<dt>Reproduce and observe</dt><dd>Open View in a populated list. All ten samples showed at least one 24-character ID. Linked patient and doctor IDs appeared in Appointments, Medical records, and Lab. Several responses also supplied names.</dd>
+<dt>Expected behavior</dt><dd>Lead with readable patient, clinician, or encounter labels. Keep technical identifiers available for traceability where useful.</dd>
+<dt>Technical explanation</dt><dd>The generic details renderer prints each response field directly. The patient-link renderer falls back to a shortened ID when a name is absent.</dd>
+<dt>Regression checks</dt><dd>Compare detail and list labels when names are present, missing, and duplicated. Preserve correct record links and the ability to inspect a technical ID.</dd>
+</dl><p>Evidence · <a href="evidence/recategorized/TAB-AUDIT.json">TAB-AUDIT.json</a> · <a href="evidence/recategorized/display-modal.png">display-modal.png</a> · <a href="evidence/BUG-004/BUG-004-API-01.json">BUG-004-API-01.json</a></p></details>
+<details class="finding" id="bug-007"><summary>BUG-007 · UTC timestamp strings in record details</summary>
+<span class="stamp">S4 / P2</span><span class="stamp">Confirmed</span><dl>
+<dt>Affected view</dt><dd>All 10 sampled Record details dialogs</dd>
+<dt>Reproduce and observe</dt><dd>Open View from a populated list. Ten sampled dialogs displayed at least one ISO UTC string with T and Z. Appointment and medical-record dates showed the same raw formatting.</dd>
+<dt>Expected behavior</dt><dd>Render calendar-only fields as plain dates and real instants in the configured time zone with a zone label.</dd>
+<dt>Technical explanation</dt><dd>The generic details renderer stringifies primitive response fields without a field-specific date formatter.</dd>
+<dt>Regression checks</dt><dd>Verify birth and visit dates cannot shift days on time zone conversion. Verify audit timestamps around midnight in UTC and the clinic time zone.</dd>
+</dl><p>Evidence · <a href="evidence/recategorized/TAB-AUDIT.json">TAB-AUDIT.json</a> · <a href="evidence/recategorized/display-modal.png">display-modal.png</a></p></details>
+</section>
+<section class="section" id="validation">
+<h2>Input validation and uniqueness</h2>
+<video controls preload="metadata" playsinline aria-label="Input validation and uniqueness evidence video"><source src="videos/02-validation-and-uniqueness.webm" type="video/webm"></video>
+<a href="videos/02-validation-and-uniqueness.webm">Download category video</a>
+<details class="finding" id="bug-008"><summary>BUG-008 · Booking form accepts a past visit date</summary>
+<span class="stamp">S3 / P1</span><span class="stamp">Confirmed in browser</span><dl>
+<dt>Affected view</dt><dd>Appointments › Book appointment</dd>
+<dt>Reproduce and observe</dt><dd>On 6 December 2026, enter 5 December 2026. The visit-date field reported valid and its minimum was unset. Tomorrow also passed as a control.</dd>
+<dt>Expected behavior</dt><dd>For prospective booking, disallow dates before the clinic’s current date. Apply any same-day cutoff to the full date and time.</dd>
+<dt>Technical explanation</dt><dd>The form declares a required date but has no minimum in the tested control. The server was not asked to persist the booking.</dd>
+<dt>Regression checks</dt><dd>Exercise yesterday, today, tomorrow, and near-midnight clinic time. Verify direct server validation on an isolated fixture and include the reschedule path.</dd>
+</dl><p>Evidence · <a href="evidence/recategorized/TAB-AUDIT.json">TAB-AUDIT.json</a> · <a href="evidence/recategorized/validation-past-date.png">validation-past-date.png</a></p></details>
+<details class="finding" id="bug-002"><summary>BUG-002 · Reversed appointment time ranges</summary>
+<span class="stamp">S3 / P1</span><span class="stamp">Confirmed</span><dl>
+<dt>Affected view</dt><dd>Appointments and Today’s visits</dd>
+<dt>Reproduce and observe</dt><dd>Set start to 15:00 and end to 14:00. The individual controls allow both. Earlier returned records included these ordered values with one date and no separate end date.</dd>
+<dt>Expected behavior</dt><dd>Same-day visits must end after they start. Represent overnight visits with an explicit end date if supported.</dd>
+<dt>Technical explanation</dt><dd>The form does not express the cross-field time rule. The API also returned reversed records, but the origin of persisted records is unknown.</dd>
+<dt>Regression checks</dt><dd>Check equal, reversed and forward times, plus approved overnight behavior and reloading the resulting booking.</dd>
+</dl><p>Evidence · <a href="evidence/recategorized/TAB-AUDIT.json">TAB-AUDIT.json</a> · <a href="evidence/BUG-002/BUG-002-API-01.json">BUG-002-API-01.json</a></p></details>
+<details class="finding" id="bug-009"><summary>BUG-009 · Date chronology is unchecked in patient and visit forms</summary>
+<span class="stamp">S3 / P2</span><span class="stamp">Confirmed in browser</span><dl>
+<dt>Affected view</dt><dd>Patients and Medical records</dd>
+<dt>Reproduce and observe</dt><dd>The date-of-birth field accepted 7 December on 6 December. Medical records accepted a follow-up date before the entered visit date at field-validity level.</dd>
+<dt>Expected behavior</dt><dd>Reject future births and require follow-up on or after the visit date. Retain past visit dates for legitimate clinical backfill.</dd>
+<dt>Technical explanation</dt><dd>No birth-date maximum or dependent follow-up minimum was observed. Server behavior remains unverified.</dd>
+<dt>Regression checks</dt><dd>Test future and current birth dates, historic visit entry, and follow-up before, on and after the visit date.</dd>
+</dl><p>Evidence · <a href="evidence/recategorized/TAB-AUDIT.json">TAB-AUDIT.json</a> · <a href="evidence/recategorized/display-modal.png">display-modal.png</a></p></details>
+<details class="finding" id="bug-010"><summary>BUG-010 · Medication labels lack a reliable discriminator</summary>
+<span class="stamp">S3 / P2</span><span class="stamp">Duplicate label keys verified</span><dl>
+<dt>Affected view</dt><dd>Pharmacy and Dispensing</dd>
+<dt>Reproduce and observe</dt><dd>Scan 95 returned Pharmacy records by normalized name and brand. Two groups contained multiple distinct records, with five and two records respectively. One group also shared the same price.</dd>
+<dt>Expected behavior</dt><dd>Let staff distinguish products by strength, form, and SKU or catalog identifier. Do not assume that drug name alone must be unique.</dd>
+<dt>Technical explanation</dt><dd>The visible creation form has no SKU, strength, or form fields. The picker uses a name and a descriptive secondary field, with no stable catalog code guaranteed.</dd>
+<dt>Regression checks</dt><dd>Test selections for same-brand medicines with different strengths and packages. On a disposable catalog, test the agreed uniqueness key and editing an existing record.</dd>
+</dl><p>Evidence · <a href="evidence/recategorized/TAB-AUDIT.json">TAB-AUDIT.json</a> · <a href="evidence/recategorized/validation-medication-fields.png">validation-medication-fields.png</a></p></details>
+<details class="finding" id="bug-011"><summary>BUG-011 · Lab test codes repeat across catalog records</summary>
+<span class="stamp">S3 / P2</span><span class="stamp">Duplicate codes verified</span><dl>
+<dt>Affected view</dt><dd>Laboratory › Test catalog</dd>
+<dt>Reproduce and observe</dt><dd>Scan 33 returned catalog records by trimmed, case-folded, nonblank test code. Three repeated-code groups contained three, two, and two records.</dd>
+<dt>Expected behavior</dt><dd>If the test code is the catalog key, enforce uniqueness within the agreed tenant or version scope and disambiguate linked tests.</dd>
+<dt>Technical explanation</dt><dd>Repeated code groups are present in returned data. The current API creation rule and whether codes may be reused across versions remain unknown.</dd>
+<dt>Regression checks</dt><dd>On a disposable catalog, verify duplicate creation, case and whitespace normalization, update without changing code, and any approved versioning rule.</dd>
+</dl><p>Evidence · <a href="evidence/recategorized/TAB-AUDIT.json">TAB-AUDIT.json</a></p></details>
+<details class="finding" id="bug-012"><summary>BUG-012 · Contact fields accept malformed values</summary>
+<span class="stamp">S3 / P2</span><span class="stamp">Confirmed in browser</span><dl>
+<dt>Affected view</dt><dd>Patients, Care team, Notifications</dd>
+<dt>Reproduce and observe</dt><dd>Enter clearly invalid text into the patient or clinician telephone control or the notification recipient field. The sampled fields reported valid. The separate email input uses its native email type.</dd>
+<dt>Expected behavior</dt><dd>Reject obvious invalid telephone and email destinations using channel-appropriate validation before attempting delivery.</dd>
+<dt>Technical explanation</dt><dd>Telephone controls have no observed format constraint. Notifications uses a generic text field for recipient. No delivery was attempted.</dd>
+<dt>Regression checks</dt><dd>Check email versus SMS format, local and international numbers, optional emergency phone, blank required fields, and backend rejection.</dd>
+</dl><p>Evidence · <a href="evidence/recategorized/TAB-AUDIT.json">TAB-AUDIT.json</a></p></details>
+</section>
+<section class="section" id="workflow">
+<h2>Workflow and state transitions</h2>
+<video controls preload="metadata" playsinline aria-label="Workflow and state transitions evidence video"><source src="videos/03-workflows.webm" type="video/webm"></video>
+<a href="videos/03-workflows.webm">Download category video</a>
+<details class="finding" id="bug-006"><summary>BUG-006 · Cancelled invoices still offer payment and cancellation</summary>
+<span class="stamp">S3 / P1</span><span class="stamp">Confirmed</span><dl>
+<dt>Affected view</dt><dd>Billing › Cancelled › View</dd>
+<dt>Reproduce and observe</dt><dd>A cancelled row still offered Record payment and Cancel invoice on rerun. The earlier investigation opened the confirmation for an already-cancelled negative-balance invoice without submitting it.</dd>
+<dt>Expected behavior</dt><dd>Hide or disable payment and cancellation actions for cancelled invoices. Reject duplicates or return an idempotent result server-side.</dd>
+<dt>Technical explanation</dt><dd>The Billing action builder checks role and lacks a status guard. The user reported repeat cancellation. Backend financial and audit side effects remain unverified.</dd>
+<dt>Regression checks</dt><dd>Create a disposable invoice, cancel once, reload, then test a permitted retry and check balance, audit events and payment eligibility.</dd>
+</dl><p>Evidence · <a href="evidence/recategorized/TAB-AUDIT.json">TAB-AUDIT.json</a> · <a href="evidence/BUG-006/BUG-006-SS-03.png">BUG-006-SS-03.png</a></p></details>
+<details class="finding" id="bug-013"><summary>BUG-013 · Completed and cancelled records still offer transition actions</summary>
+<span class="stamp">S3 / P1</span><span class="stamp">Confirmed</span><dl>
+<dt>Affected view</dt><dd>Appointments and Lab orders</dd>
+<dt>Reproduce and observe</dt><dd>Filter each list to completed and cancelled, then open View. Both sampled appointment statuses offered Reschedule, Cancel visit and Update status. Both terminal lab statuses offered Collect sample, Enter result and Cancel order.</dd>
+<dt>Expected behavior</dt><dd>Expose only transitions allowed in the current state. Any deliberate reopening or correction should be an explicit separate action.</dd>
+<dt>Technical explanation</dt><dd>Actions are assembled primarily from module and role. Persistence behavior and correction policy were not exercised.</dd>
+<dt>Regression checks</dt><dd>Check the complete allowed/rejected transition matrix for each role and current state, including negative controls and attempted duplicate transitions.</dd>
+</dl><p>Evidence · <a href="evidence/recategorized/TAB-AUDIT.json">TAB-AUDIT.json</a></p></details>
+<details class="finding" id="bug-001"><summary>BUG-001 · Past visits fill the Upcoming appointments preview</summary>
+<span class="stamp">S3 / P2</span><span class="stamp">Confirmed</span><dl>
+<dt>Affected view</dt><dd>Overview</dd>
+<dt>Reproduce and observe</dt><dd>Open Upcoming appointments and compare against today. Two earlier loads on 6 December showed five historical visits. The date-filtered appointment list offers a way to inspect a selected day.</dd>
+<dt>Expected behavior</dt><dd>Show only eligible current or future scheduled visits, sorted before applying the preview limit.</dd>
+<dt>Technical explanation</dt><dd>The dashboard query requests a scheduled status and row limit without a date cutoff, and the client renders the returned rows directly.</dd>
+<dt>Regression checks</dt><dd>Mix expired and upcoming rows beyond the preview size and verify today, tomorrow, and empty-state boundaries.</dd>
+</dl><p>Evidence · <a href="evidence/BUG-001/BUG-001-SS-01.png">BUG-001-SS-01.png</a> · <a href="evidence/BUG-001/BUG-001-API-01.json">BUG-001-API-01.json</a></p></details>
+</section>
+<section class="section" id="calculation">
+<h2>Calculations and financial display</h2>
+<video controls preload="metadata" playsinline aria-label="Calculations and financial display evidence video"><source src="videos/04-calculations.webm" type="video/webm"></video>
+<a href="videos/04-calculations.webm">Download category video</a>
+<details class="finding" id="bug-005"><summary>BUG-005 · Invoice line amount omits quantity</summary>
+<span class="stamp">S2 / P1</span><span class="stamp">Confirmed</span><dl>
+<dt>Affected view</dt><dd>Billing</dd>
+<dt>Reproduce and observe</dt><dd>Filter Billing to partial and unpaid. On rerun, 7 of 20 subtotals differed from the sum of quantity × unit price. In the earlier verified example, 1,243 × ₹23 should be ₹28,589 and the API returned ₹23.</dd>
+<dt>Expected behavior</dt><dd>Calculate line extensions and subtotal consistently before discount and tax, with defined currency rounding.</dd>
+<dt>Technical explanation</dt><dd>The discrepancy is in returned data. The calculation or persistence path that produced those records remains unverified.</dd>
+<dt>Regression checks</dt><dd>Cover multiple lines, quantity greater than one, decimal prices, rounding, discount order, and subtotal-to-ledger reconciliation on fresh controlled invoices.</dd>
+</dl><p>Evidence · <a href="evidence/recategorized/BILLING-RETEST.json">BILLING-RETEST.json</a> · <a href="evidence/BUG-005/BUG-005-EX-01.png">BUG-005-EX-01.png</a> · <a href="evidence/BUG-005/BUG-005-API-01.json">BUG-005-API-01.json</a></p></details>
+<details class="finding" id="bug-014"><summary>BUG-014 · Total and Balance display the same financial field</summary>
+<span class="stamp">S3 / P1</span><span class="stamp">Confirmed</span><dl>
+<dt>Affected view</dt><dd>Billing list</dd>
+<dt>Reproduce and observe</dt><dd>Both Billing list renderers read the balance field. The retest confirmed that the two renderers returned the same amount when supplied a different total and balance.</dd>
+<dt>Expected behavior</dt><dd>Render the invoiced total and the amount outstanding from their respective fields.</dd>
+<dt>Technical explanation</dt><dd>The deployed frontend maps both column callbacks to balance. A distinct authoritative total must be supplied or derived from the service contract.</dd>
+<dt>Regression checks</dt><dd>Show different total and balance on a partially paid invoice. Verify zero balance on full payment without losing the original invoice total.</dd>
+</dl><p>Evidence · <a href="evidence/recategorized/BILLING-RETEST.json">BILLING-RETEST.json</a> · <a href="evidence/BUG-005/BUG-005-SS-01.png">BUG-005-SS-01.png</a></p></details>
+<details class="finding" id="bug-003"><summary>BUG-003 · Negative balances and excess-discount policy</summary>
+<span class="stamp">S3 provisional / P2</span><span class="stamp">Policy-dependent</span><dl>
+<dt>Affected view</dt><dd>Billing and Outstanding invoices</dd>
+<dt>Reproduce and observe</dt><dd>The rerun returned 3 negative balances among 20 invoices. One unpaid record showed ₹100 subtotal, ₹150 discount and −₹50 balance. Negative entries had appeared in the dashboard queue previously.</dd>
+<dt>Expected behavior</dt><dd>Define whether negative balances are credits and whether a discount may exceed the subtotal. Label or exclude credit balances in the collection queue as required.</dd>
+<dt>Technical explanation</dt><dd>Negative returned balances are confirmed. A distinct policy or queue defect remains open pending the billing rules.</dd>
+<dt>Regression checks</dt><dd>Check below, at, and above subtotal discounts and verify resulting status, credit behavior, balances, and dashboard inclusion.</dd>
+</dl><p>Evidence · <a href="evidence/recategorized/BILLING-RETEST.json">BILLING-RETEST.json</a> · <a href="evidence/BUG-003/BUG-003-LOG-01.txt">BUG-003-LOG-01.txt</a></p></details>
+</section>
+<section class="panel" id="coverage">
+<h2>Tab-by-tab coverage</h2>
+<div class="table"><table><thead><tr><th style="border:1px solid #ccdce3;padding:6px">View</th><th style="border:1px solid #ccdce3;padding:6px">What was checked</th><th style="border:1px solid #ccdce3;padding:6px">Result</th></tr></thead><tbody><tr><td style="border:1px solid #ccdce3;padding:6px">Overview</td><td style="border:1px solid #ccdce3;padding:6px">Queue, date cutoff, and invoice eligibility reviewed</td><td style="border:1px solid #ccdce3;padding:6px">Historical visits previously reproduced; credit policy remains open.</td></tr><tr><td style="border:1px solid #ccdce3;padding:6px">Patients</td><td style="border:1px solid #ccdce3;padding:6px">Detail and create form; birth date and contact format</td><td style="border:1px solid #ccdce3;padding:6px">Future DOB and malformed phone pass browser controls.</td></tr><tr><td style="border:1px solid #ccdce3;padding:6px">Care team</td><td style="border:1px solid #ccdce3;padding:6px">Detail and create form; contact and license sample</td><td style="border:1px solid #ccdce3;padding:6px">Malformed phone passes. No duplicate license in the 10-record sample.</td></tr><tr><td style="border:1px solid #ccdce3;padding:6px">Appointments</td><td style="border:1px solid #ccdce3;padding:6px">Detail, create form, date/time controls, terminal states</td><td style="border:1px solid #ccdce3;padding:6px">Past date and reversed start/end accepted in browser. Terminal actions visible.</td></tr><tr><td style="border:1px solid #ccdce3;padding:6px">Medical records</td><td style="border:1px solid #ccdce3;padding:6px">Detail, create form, follow-up and visit chronology</td><td style="border:1px solid #ccdce3;padding:6px">Raw dates and IDs. Follow-up before visit passes field validity.</td></tr><tr><td style="border:1px solid #ccdce3;padding:6px">Lab orders</td><td style="border:1px solid #ccdce3;padding:6px">Detail, create form and terminal states</td><td style="border:1px solid #ccdce3;padding:6px">Completed and cancelled rows still offer collection, results and cancellation.</td></tr><tr><td style="border:1px solid #ccdce3;padding:6px">Test catalog</td><td style="border:1px solid #ccdce3;padding:6px">Detail, create form, duplicate code scan</td><td style="border:1px solid #ccdce3;padding:6px">Three repeated-code groups among 33 returned records.</td></tr><tr><td style="border:1px solid #ccdce3;padding:6px">Pharmacy</td><td style="border:1px solid #ccdce3;padding:6px">Detail, create form, duplicate label scan, expiry and stock</td><td style="border:1px solid #ccdce3;padding:6px">Two repeated label groups among 95. Past expiry permitted at field level; expired-stock policy open.</td></tr><tr><td style="border:1px solid #ccdce3;padding:6px">Dispensing</td><td style="border:1px solid #ccdce3;padding:6px">Detail, create form, quantity checks</td><td style="border:1px solid #ccdce3;padding:6px">Zero, negative, and fractional dispensing quantities rejected at field level. Server stock checks untested.</td></tr><tr><td style="border:1px solid #ccdce3;padding:6px">Billing</td><td style="border:1px solid #ccdce3;padding:6px">Detail, create form, subtotal recomputation, paid/cancelled state</td><td style="border:1px solid #ccdce3;padding:6px">Seven subtotal mismatches and three negative balances in 20 rows. Both monetary columns use balance.</td></tr><tr><td style="border:1px solid #ccdce3;padding:6px">Notifications</td><td style="border:1px solid #ccdce3;padding:6px">Detail, create form, recipient and sent state</td><td style="border:1px solid #ccdce3;padding:6px">Malformed recipient text passes browser validity. Sent row still shows Retry delivery; resend policy open.</td></tr><tr><td style="border:1px solid #ccdce3;padding:6px">Service status</td><td style="border:1px solid #ccdce3;padding:6px">Navigation and status table</td><td style="border:1px solid #ccdce3;padding:6px">Table rendered. No create form is expected.</td></tr></tbody></table></div>
+<p>The audit opened Overview and eleven related views, including the test catalog, Dispensing, and Service status. It inspected ten Record details dialogs and nine filtered state samples. It performed field-level validation checks without creating, updating, sending, or cancelling shared data. Server rejection, uniqueness enforcement on save, notification delivery, and financial side effects require disposable fixtures. The lab’s credit, catalog-version, and correction policies were not supplied.</p>
+</section>
+<footer><p>Target · <a href="https://hms-medico-77w5.vercel.app/">HMS Medico Student lab</a> · <a href="Report.md">Concise Markdown report</a> · <a href="README.md">Package guide</a></p></footer></main>
+
+<script>
+const themeButton = document.getElementById('theme-toggle');
+function refreshThemeControl() {
+  themeButton.setAttribute('aria-pressed', document.documentElement.dataset.theme === 'dark' ? 'true' : 'false');
+}
+themeButton.addEventListener('click', () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('medico-report-theme', root.dataset.theme); } catch {}
+  refreshThemeControl();
+});
+refreshThemeControl();
+themeButton.hidden = false;
+const fullReview = document.getElementById('full-review-video');
+document.getElementById('video-chapters').addEventListener('click', (event) => {
+  const chapter = event.target.closest('button[data-video-time]');
+  if (!chapter) return;
+  fullReview.currentTime = Number(chapter.dataset.videoTime);
+  fullReview.play().catch(() => {});
+  fullReview.scrollIntoView({ block: 'nearest' });
+});
+const field=document.getElementById('filter');
+const cards=[...document.querySelectorAll('.finding')];
+function filter(){const query=field.value.trim().toLowerCase();const exact=/^bug-[0-9]{3}$/.test(query);let n=0;for(const x of cards){const show=exact?x.id===query:x.textContent.toLowerCase().includes(query);x.hidden=!show;n+=Number(show);}document.getElementById('match').textContent=query?n+' matching '+(n===1?'finding':'findings'):'';}
+field.addEventListener('input',filter);
+function reveal(){const target=document.getElementById(location.hash.slice(1));if(target?.matches('details')){target.open=true;target.hidden=false;}}
+window.addEventListener('hashchange',reveal);reveal();
+</script></body></html>

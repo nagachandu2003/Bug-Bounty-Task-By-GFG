@@ -1,0 +1,212 @@
+{
+  "bug": "BUG-001",
+  "observedAt": "2026-12-06T16:23:34.133Z",
+  "data": {
+    "first": [
+      {
+        "day": "31 Dec 1963",
+        "status": "scheduled"
+      },
+      {
+        "day": "1 Jan 1990",
+        "status": "scheduled"
+      },
+      {
+        "day": "1 Jan 1999",
+        "status": "scheduled"
+      },
+      {
+        "day": "1 Jan 2000",
+        "status": "scheduled"
+      },
+      {
+        "day": "2 Jan 2000",
+        "status": "scheduled"
+      }
+    ],
+    "replay": [
+      {
+        "day": "31 Dec 1963",
+        "status": "scheduled"
+      },
+      {
+        "day": "1 Jan 1990",
+        "status": "scheduled"
+      },
+      {
+        "day": "1 Jan 1999",
+        "status": "scheduled"
+      },
+      {
+        "day": "1 Jan 2000",
+        "status": "scheduled"
+      },
+      {
+        "day": "2 Jan 2000",
+        "status": "scheduled"
+      }
+    ],
+    "browserDay": "2026-12-06"
+  },
+  "requests": [
+    [
+      "/api/doctors",
+      200,
+      [
+        "limit"
+      ]
+    ],
+    [
+      "/api/doctors",
+      200,
+      [
+        "limit"
+      ]
+    ],
+    [
+      "/api/patients",
+      200,
+      [
+        "limit"
+      ]
+    ],
+    [
+      "/api/appointments",
+      200,
+      [
+        "limit",
+        "status"
+      ]
+    ],
+    [
+      "/api/billing",
+      200,
+      [
+        "limit",
+        "status"
+      ]
+    ],
+    [
+      "/api/lab/orders",
+      429,
+      [
+        "status",
+        "limit"
+      ]
+    ],
+    [
+      "/api/billing",
+      200,
+      [
+        "status",
+        "limit"
+      ]
+    ],
+    [
+      "/api/lab/orders",
+      200,
+      [
+        "status",
+        "limit"
+      ]
+    ],
+    [
+      "/api/billing",
+      200,
+      [
+        "status",
+        "limit"
+      ]
+    ],
+    [
+      "/api/appointments",
+      200,
+      [
+        "date",
+        "status",
+        "limit"
+      ]
+    ],
+    [
+      "/api/workspace",
+      200,
+      []
+    ],
+    [
+      "/api/patients",
+      200,
+      [
+        "limit"
+      ]
+    ],
+    [
+      "/api/doctors",
+      200,
+      [
+        "limit"
+      ]
+    ],
+    [
+      "/api/appointments",
+      200,
+      [
+        "limit",
+        "status"
+      ]
+    ],
+    [
+      "/api/billing",
+      200,
+      [
+        "limit",
+        "status"
+      ]
+    ],
+    [
+      "/api/appointments",
+      429,
+      [
+        "date",
+        "status",
+        "limit"
+      ]
+    ],
+    [
+      "/api/lab/orders",
+      200,
+      [
+        "status",
+        "limit"
+      ]
+    ],
+    [
+      "/api/billing",
+      200,
+      [
+        "status",
+        "limit"
+      ]
+    ],
+    [
+      "/api/billing",
+      200,
+      [
+        "status",
+        "limit"
+      ]
+    ],
+    [
+      "/api/lab/orders",
+      200,
+      [
+        "status",
+        "limit"
+      ]
+    ]
+  ],
+  "uncaughtExceptions": 0,
+  "blockedWrites": 0,
+  "screenshots": [
+    "evidence/BUG-001/BUG-001-SS-01.png"
+  ]
+}

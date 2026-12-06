@@ -1,0 +1,442 @@
+{
+  "bug": "BUG-005",
+  "observedAt": "2026-12-06T16:23:21.916Z",
+  "data": {
+    "scans": [
+      {
+        "filter": "partial",
+        "rows": [
+          {
+            "status": "partial",
+            "total": null,
+            "balance": 21020290,
+            "subtotal": 23,
+            "tax": 23343535,
+            "discount": 23,
+            "paid": 2323245,
+            "items": [
+              {
+                "quantity": 1243,
+                "unitPrice": 23,
+                "amount": 23
+              }
+            ]
+          },
+          {
+            "status": "partial",
+            "total": null,
+            "balance": 5.551115123125783e-17,
+            "subtotal": 0.30000000000000004,
+            "tax": 0,
+            "discount": 0,
+            "paid": 0.3,
+            "items": [
+              {
+                "quantity": 1,
+                "unitPrice": 0.1,
+                "amount": 0.1
+              },
+              {
+                "quantity": 1,
+                "unitPrice": 0.2,
+                "amount": 0.2
+              }
+            ]
+          },
+          {
+            "status": "partial",
+            "total": null,
+            "balance": 5.551115123125783e-17,
+            "subtotal": 0.30000000000000004,
+            "tax": 0,
+            "discount": 0,
+            "paid": 0.3,
+            "items": [
+              {
+                "quantity": 1,
+                "unitPrice": 0.1,
+                "amount": 0.1
+              },
+              {
+                "quantity": 1,
+                "unitPrice": 0.2,
+                "amount": 0.2
+              }
+            ]
+          },
+          {
+            "status": "partial",
+            "total": null,
+            "balance": 3.6999999999999993,
+            "subtotal": 12.45,
+            "tax": 2.5,
+            "discount": 1.25,
+            "paid": 10,
+            "items": [
+              {
+                "quantity": 2,
+                "unitPrice": 12.35,
+                "amount": 12.35
+              },
+              {
+                "quantity": 3,
+                "unitPrice": 0.1,
+                "amount": 0.1
+              }
+            ]
+          },
+          {
+            "status": "partial",
+            "total": null,
+            "balance": 3.6999999999999993,
+            "subtotal": 12.45,
+            "tax": 2.5,
+            "discount": 1.25,
+            "paid": 10,
+            "items": [
+              {
+                "quantity": 2,
+                "unitPrice": 12.35,
+                "amount": 12.35
+              },
+              {
+                "quantity": 3,
+                "unitPrice": 0.1,
+                "amount": 0.1
+              }
+            ]
+          },
+          {
+            "status": "partial",
+            "total": null,
+            "balance": 5.551115123125783e-17,
+            "subtotal": 0.30000000000000004,
+            "tax": 0,
+            "discount": 0,
+            "paid": 0.3,
+            "items": [
+              {
+                "quantity": 1,
+                "unitPrice": 0.1,
+                "amount": 0.1
+              },
+              {
+                "quantity": 1,
+                "unitPrice": 0.2,
+                "amount": 0.2
+              }
+            ]
+          },
+          {
+            "status": "partial",
+            "total": null,
+            "balance": 5.551115123125783e-17,
+            "subtotal": 0.30000000000000004,
+            "tax": 0,
+            "discount": 0,
+            "paid": 0.3,
+            "items": [
+              {
+                "quantity": 1,
+                "unitPrice": 0.1,
+                "amount": 0.1
+              },
+              {
+                "quantity": 1,
+                "unitPrice": 0.2,
+                "amount": 0.2
+              }
+            ]
+          },
+          {
+            "status": "partial",
+            "total": null,
+            "balance": 5.551115123125783e-17,
+            "subtotal": 0.30000000000000004,
+            "tax": 0,
+            "discount": 0,
+            "paid": 0.3,
+            "items": [
+              {
+                "quantity": 1,
+                "unitPrice": 0.1,
+                "amount": 0.1
+              },
+              {
+                "quantity": 1,
+                "unitPrice": 0.2,
+                "amount": 0.2
+              }
+            ]
+          },
+          {
+            "status": "partial",
+            "total": null,
+            "balance": 1,
+            "subtotal": 1.5,
+            "tax": 0,
+            "discount": 0,
+            "paid": 0.5,
+            "items": [
+              {
+                "quantity": 1,
+                "unitPrice": 1.5,
+                "amount": 1.5
+              }
+            ]
+          },
+          {
+            "status": "partial",
+            "total": null,
+            "balance": 115,
+            "subtotal": 150,
+            "tax": 25,
+            "discount": 10,
+            "paid": 50,
+            "items": [
+              {
+                "quantity": 2,
+                "unitPrice": 100,
+                "amount": 100
+              },
+              {
+                "quantity": 1,
+                "unitPrice": 50,
+                "amount": 50
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "filter": "unpaid",
+        "rows": [
+          {
+            "status": "unpaid",
+            "total": null,
+            "balance": 0.8,
+            "subtotal": 0.8,
+            "tax": 0,
+            "discount": 0,
+            "paid": 0,
+            "items": [
+              {
+                "quantity": 10,
+                "unitPrice": 0.8,
+                "amount": 0.8
+              }
+            ]
+          },
+          {
+            "status": "unpaid",
+            "total": null,
+            "balance": 0,
+            "subtotal": 0,
+            "tax": 0,
+            "discount": 0,
+            "paid": 0,
+            "items": [
+              {
+                "quantity": 1,
+                "unitPrice": 0,
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "status": "unpaid",
+            "total": null,
+            "balance": 67,
+            "subtotal": 67,
+            "tax": 0,
+            "discount": 0,
+            "paid": 0,
+            "items": [
+              {
+                "quantity": 1,
+                "unitPrice": 67,
+                "amount": 67
+              }
+            ]
+          },
+          {
+            "status": "unpaid",
+            "total": null,
+            "balance": 7,
+            "subtotal": 8,
+            "tax": 1,
+            "discount": 2,
+            "paid": 0,
+            "items": [
+              {
+                "quantity": 2,
+                "unitPrice": 8,
+                "amount": 8
+              }
+            ]
+          },
+          {
+            "status": "unpaid",
+            "total": null,
+            "balance": 10,
+            "subtotal": 12.5,
+            "tax": 2.5,
+            "discount": 5,
+            "paid": 0,
+            "items": [
+              {
+                "quantity": 3,
+                "unitPrice": 12.5,
+                "amount": 12.5
+              }
+            ]
+          },
+          {
+            "status": "unpaid",
+            "total": null,
+            "balance": 0.5,
+            "subtotal": 0.2,
+            "tax": 0.3,
+            "discount": 0,
+            "paid": 0,
+            "items": [
+              {
+                "quantity": 1,
+                "unitPrice": 0.2,
+                "amount": 0.2
+              }
+            ]
+          },
+          {
+            "status": "unpaid",
+            "total": null,
+            "balance": 0.2,
+            "subtotal": 0.2,
+            "tax": 0,
+            "discount": 0,
+            "paid": 0,
+            "items": [
+              {
+                "quantity": 1,
+                "unitPrice": 0.2,
+                "amount": 0.2
+              }
+            ]
+          },
+          {
+            "status": "unpaid",
+            "total": null,
+            "balance": -30,
+            "subtotal": 10,
+            "tax": 0,
+            "discount": 40,
+            "paid": 0,
+            "items": [
+              {
+                "quantity": 1,
+                "unitPrice": 10,
+                "amount": 10
+              }
+            ]
+          },
+          {
+            "status": "unpaid",
+            "total": null,
+            "balance": 432,
+            "subtotal": 234,
+            "tax": 200,
+            "discount": 2,
+            "paid": 0,
+            "items": [
+              {
+                "quantity": 1,
+                "unitPrice": 234,
+                "amount": 234
+              }
+            ]
+          },
+          {
+            "status": "unpaid",
+            "total": null,
+            "balance": -451,
+            "subtotal": 238,
+            "tax": 134,
+            "discount": 823,
+            "paid": 0,
+            "items": [
+              {
+                "quantity": 12,
+                "unitPrice": 4,
+                "amount": 4
+              },
+              {
+                "quantity": 23,
+                "unitPrice": 234,
+                "amount": 234
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "detail": {
+      "status": "partial",
+      "total": null,
+      "balance": 21020290,
+      "subtotal": 23,
+      "tax": 23343535,
+      "discount": 23,
+      "paid": 2323245,
+      "items": [
+        {
+          "quantity": 1243,
+          "unitPrice": 23,
+          "amount": 23
+        }
+      ]
+    },
+    "displayColumnsBothReadBalance": true
+  },
+  "requests": [
+    [
+      "/api/billing",
+      200,
+      [
+        "status",
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/patients",
+      200,
+      [
+        "limit"
+      ]
+    ],
+    [
+      "/api/billing",
+      200,
+      [
+        "status",
+        "page",
+        "limit"
+      ]
+    ],
+    [
+      "/api/billing",
+      200,
+      [
+        "status",
+        "page",
+        "limit"
+      ]
+    ]
+  ],
+  "uncaughtExceptions": 0,
+  "blockedWrites": 0,
+  "screenshots": [
+    "evidence/BUG-005/BUG-005-SS-01.png",
+    "evidence/BUG-005/BUG-005-SS-02.png"
+  ]
+}

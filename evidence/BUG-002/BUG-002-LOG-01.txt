@@ -1,0 +1,7 @@
+Date: 6 December 2026
+Environment: HMS Medico Student lab, Chrome 158.0.8127.108, macOS 26.6.2
+Page: https://hms-medico-77w5.vercel.app/#overview
+Method: Extracted displayed appointment time ranges from the rendered Today's visits section. Patient information was omitted.
+Displayed ranges: 09:09–10:00, 09:49–11:49, 15:00–14:00, 15:00–14:00, 16:00–17:00.
+The two descending ranges had no next-day indicator in the displayed range.
+Open question: Does the workspace support overnight visits, and what should the queue render for them?
